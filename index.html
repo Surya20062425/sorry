@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sorry, Chinni</title>
+<meta name="claude:search" content="An interactive apology card for Chinni. Tap through short messages, open a love letter, fill a forgiveness meter by tapping a heart, then collect sweet coupons. Soft pink with floating hearts, like a digital sorry card.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Inter:wght@400;600&family=Playball&display=swap">
+<style>
+:root{
+  --bg1:#ffe3ec;--bg2:#ffd0e0;--ink:#8a1c4a;--text:#6b5560;--accent:#d6457a;--accent2:#b8326a;
+  --card:#ffffffd9;--paper:#fff6e0;--track:#ffd9de;--heart:#f48fb1;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg1:#2a1220;--bg2:#3a1830;--ink:#ff9cc2;--text:#e9cfdb;--card:#4a2038e6;--paper:#4b3a2c;--track:#5a2b45;--heart:#c2457a}
+}
+:root[data-theme="dark"]{--bg1:#2a1220;--bg2:#3a1830;--ink:#ff9cc2;--text:#e9cfdb;--card:#4a2038e6;--paper:#4b3a2c;--track:#5a2b45;--heart:#c2457a}
+*,*::before,*::after{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--text);font:400 16px/1.5 Inter,system-ui,sans-serif;overflow-x:hidden}
+#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#hearts span{position:absolute;bottom:-40px;opacity:.5;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-110vh) rotate(25deg)}}
+main{position:relative;max-width:440px;margin:0 auto;padding:32px 20px 48px;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.screen{width:100%;display:none;flex-direction:column;align-items:center;gap:14px}
+.screen.on{display:flex}
+.sticker{font-size:84px;line-height:1;position:relative}
+.sticker .pin{position:absolute;top:-6px;right:-22px;font-size:26px;background:var(--accent);border-radius:50%;width:38px;height:38px;display:grid;place-items:center;color:#fff}
+h1,h2{font-family:Playball,cursive;font-weight:400;color:var(--ink);margin:0}
+h1{font-size:34px}h2{font-size:28px}
+.sub{max-width:300px;margin:0}
+.msg{background:var(--card);border-radius:18px;padding:18px 22px;width:100%;font-weight:600;color:var(--ink);box-shadow:0 6px 20px #d6457a22}
+.row{display:flex;gap:12px}
+button{font:600 15px Inter,sans-serif;border:0;border-radius:999px;padding:12px 26px;cursor:pointer;transition:transform .15s}
+button:active{transform:scale(.95)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.pri{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 8px 20px #d6457a55}
+.sec{background:#fff;color:var(--accent);border:1.5px solid #f3c1d4}
+.sec[disabled]{opacity:.5;cursor:default}
+.env{font-size:130px;background:none;padding:0;box-shadow:none;filter:drop-shadow(0 10px 14px #d6457a44)}
+.hint{font-family:Playball,cursive;color:var(--ink);font-size:15px}
+.letter{background:var(--paper);border-radius:18px;padding:26px 22px;width:100%;min-height:260px;box-shadow:0 8px 24px #0001;font-family:'Dancing Script',cursive;font-size:21px;line-height:1.55;color:var(--ink)}
+.letter p{margin:0 0 14px}
+.card{background:var(--card);border-radius:24px;padding:24px 20px;width:100%;box-shadow:0 10px 30px #d6457a26;display:flex;flex-direction:column;align-items:center;gap:12px}
+.meterT{font-family:'Dancing Script',cursive;font-weight:700;font-size:24px;color:var(--ink);letter-spacing:.5px}
+.track{width:100%;height:18px;border-radius:99px;background:var(--track);overflow:hidden}
+.fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--heart),var(--accent2));transition:width .4s}
+.pct{font-weight:600;color:var(--ink);font-size:14px}
+.tap{font-family:Playball,cursive;color:var(--ink);font-size:17px;margin:0}
+.big{width:76px;height:76px;padding:0;font-size:34px;border-radius:50%;background:linear-gradient(135deg,var(--heart),var(--accent2));box-shadow:0 10px 22px #d6457a66}
+.coupon{background:var(--card);border-radius:18px;padding:16px;width:100%;box-shadow:0 6px 18px #d6457a1f}
+.coupon .e{font-size:44px}
+.coupon h3{font-family:Playball,cursive;font-weight:400;color:var(--ink);margin:4px 0;font-size:20px}
+.coupon p{margin:0 0 6px;font-size:14px}
+.coupon small{color:#2e8b57;font-style:italic}
+.conf{position:fixed;top:-10px;width:9px;height:14px;pointer-events:none;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.7}}
+.row2{font-size:26px;letter-spacing:4px}
+@media (prefers-reduced-motion:reduce){#hearts span,.conf{animation:none}#hearts{display:none}.fill{transition:none}}
+</style>
+</head>
+<body>
+<div id="hearts" aria-hidden="true"></div>
+<main>
+
+<section class="screen on" id="s0">
+  <div class="sticker"><span aria-hidden="true">🐱</span><span class="pin" aria-hidden="true">♥</span></div>
+  <h1>I Messed Up, Chinni 😢</h1>
+  <p class="sub">But I'm ready to make it right. Will you hear me out?</p>
+  <button class="pri" data-go="1">Listen to my heart 💌</button>
+</section>
+
+<section class="screen" id="s1">
+  <div class="sticker" id="stk" aria-hidden="true">🐰</div>
+  <h2 id="stT"></h2>
+  <div class="msg" id="stM"></div>
+  <div class="row"><button class="sec" id="back">← Back</button><button class="pri" id="next">Next →</button></div>
+</section>
+
+<section class="screen" id="s2">
+  <button class="env" id="env" aria-label="Open the letter">💌</button>
+  <span class="hint">Click to open ❤️</span>
+</section>
+
+<section class="screen" id="s3">
+  <div class="letter" id="letter" aria-live="polite"></div>
+  <button class="pri" id="toMeter" hidden>Continue 💗</button>
+</section>
+
+<section class="screen" id="s4">
+  <div class="card">
+    <div class="meterT">FORGIVENESS METER ❤️</div>
+    <div class="sticker" id="mood" aria-hidden="true">🥺</div>
+    <div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><div class="fill" id="fill"></div></div>
+    <div class="pct" id="pct">0% FORGIVEN</div>
+    <p class="tap" id="tap">Tap the heart to heal my heart!</p>
+    <button class="big" id="heal" aria-label="Heal my heart">🤍</button>
+  </div>
+</section>
+
+<section class="screen" id="s5">
+  <h2>Sweet promises for Chinni</h2>
+  <div class="coupon"><div class="e">💐</div><h3>Fresh Blooms 🌸</h3><p>Valid for 1 bouquet delivery + unlimited forehead kisses 💕</p><small>✅ Redeemable anytime</small></div>
+  <div class="coupon"><div class="e">🧸</div><h3>Cuddle Pass 🧸</h3><p>Valid for unlimited hugs, cuddles &amp; no drama day 🥰</p><small>✅ Redeemable anytime</small></div>
+  <div class="coupon"><div class="e">🍫</div><h3>Sweet Treat 🍫</h3><p>Valid for your favorite chocolate + my full attention 😊</p><small>✅ Redeemable anytime</small></div>
+  <button class="pri" data-go="6">ENOUGH PROMISES!</button>
+</section>
+
+<section class="screen" id="s6">
+  <div class="sticker" aria-hidden="true">🕊️</div>
+  <div class="card">
+    <h2>PEACE TREATY SIGNED! 🕊️</h2>
+    <span class="hint">New beginnings ahead</span>
+    <p>Thank you for being the most forgiving and wonderful person. I love you to the moon and back and I'm never letting go! 💚🙏</p>
+    <div class="row2" aria-hidden="true">❤️❤️❤️❤️❤️</div>
+  </div>
+ 
+</section>
+
+</main>
+<script>
+(function(){
+  var NAME="Chinni";
+  var $=function(i){return document.getElementById(i)};
+  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var hz=$("hearts");
+  for(var i=0;i<18;i++){var h=document.createElement("span");h.textContent="💗";h.style.left=Math.random()*100+"%";h.style.fontSize=(14+Math.random()*22)+"px";h.style.animationDuration=(9+Math.random()*10)+"s";h.style.animationDelay=(-Math.random()*14)+"s";hz.appendChild(h)}
+
+  function show(n){
+    document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("on")});
+    $("s"+n).classList.add("on");window.scrollTo(0,0);
+    if(n===3)writeLetter();
+  }
+  document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){show(+b.dataset.go)}});
+
+  var steps=[
+    {e:"🐰",t:"I Know I Hurt You",m:"I messed up... and I'm really sorry for that."},
+    {e:"🐻‍❄️🐻",t:"You Mean Everything",m:"I promise I'll be better for you."},
+    {e:"😭",t:"I'm Truly Sorry",m:"Please forgive me... You mean so much to me."}
+  ];
+  var si=0;
+  function step(){var s=steps[si];$("stk").textContent=s.e;$("stT").textContent=s.t;$("stM").textContent=s.m;$("back").disabled=si===0}
+  $("next").onclick=function(){if(si<steps.length-1){si++;step()}else show(2)};
+  $("back").onclick=function(){if(si>0){si--;step()}};
+  document.querySelector('[data-go="1"]').addEventListener("click",function(){si=0;step()});
+
+  $("env").onclick=function(){show(3)};
+
+  var lines=[
+    "My Dearest "+NAME+",",
+    "I'm really sorry, my love. I accidentally upset the most precious and adorable person in my life — you. 🥺",
+    "Please forgive me if I hurt you or wasted even a little of your precious time. I promise I didn't mean to."
+  ];
+  var typing=null;
+  function writeLetter(){
+    var box=$("letter");box.innerHTML="";$("toMeter").hidden=true;
+    var ps=lines.map(function(){var p=document.createElement("p");box.appendChild(p);return p});
+    var img=document.createElement("div");img.className="sticker";img.setAttribute("aria-hidden","true");img.textContent="😽";
+    var cap=document.createElement("small");cap.textContent="itna Gussa aap par acha nahi lagta 🎀";
+    function done(){box.appendChild(img);box.appendChild(cap);$("toMeter").hidden=false}
+    if(reduce){lines.forEach(function(t,i){ps[i].textContent=t});done();return}
+    var li=0,ci=0;clearInterval(typing);
+    typing=setInterval(function(){
+      ps[li].textContent=lines[li].slice(0,++ci);
+      if(ci>=lines[li].length){li++;ci=0;if(li>=lines.length){clearInterval(typing);done()}}
+    },38);
+  }
+  $("toMeter").onclick=function(){reset();show(4)};
+
+  var pct=0,moods=["🥺","😢","🥹","😊","🥰"];
+  function reset(){pct=0;paint()}
+  function paint(){
+    $("fill").style.width=pct+"%";$("bar").setAttribute("aria-valuenow",pct);
+    $("pct").textContent=pct+"% FORGIVEN";
+    $("mood").textContent=pct>=100?"🥳":moods[Math.min(4,Math.floor(pct/25))];
+    $("heal").textContent=pct>=100?"💖":"🤍";
+    $("tap").textContent=pct>=100?"You're forgiven! 💕":"Tap the heart to heal my heart!";
+  }
+  function confetti(){
+    if(reduce)return;
+    var cs=["#d6457a","#f48fb1","#ffd166","#ffffff","#b8326a"];
+    for(var i=0;i<60;i++){var c=document.createElement("i");c.className="conf";c.style.left=Math.random()*100+"vw";c.style.background=cs[i%cs.length];c.style.animationDelay=(Math.random()*.5)+"s";document.body.appendChild(c);setTimeout(function(x){x.remove()},2600,c)}
+  }
+  $("heal").onclick=function(){
+    if(pct>=100)return;
+    pct=Math.min(100,pct+10+Math.floor(Math.random()*8));
+    paint();
+    if(pct>=100){confetti();setTimeout(function(){show(5)},2200)}
+  };
+
+  $("again").onclick=function(){show(0)};
+})();
+</script>
+</body>
+</html>
